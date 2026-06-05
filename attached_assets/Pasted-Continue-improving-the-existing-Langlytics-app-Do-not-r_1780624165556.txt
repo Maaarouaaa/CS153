@@ -1,0 +1,67 @@
+Continue improving the existing Langlytics app. Do not rebuild from scratch and do not break the current layout. Add two high-impact demo features: a real/estimated tokenizer comparison and an exportable language inclusion report.
+
+Feature 1: Tokenizer Comparison
+
+Add a section to the results dashboard called “Tokenizer Efficiency Analysis.”
+
+The user should be able to paste sample text for the selected language. Analyze the text and show:
+
+- character count
+- word count
+- estimated token count
+- tokens per word
+- efficiency rating: High / Medium / Low
+- comparison against English and French baseline examples
+- short explanation of why tokenizer efficiency matters for AI inclusion
+
+Use a modular function like analyzeTokenizerEfficiency(text, language). If a real tokenizer library is hard to integrate, use an estimated tokenizer heuristic for now, but structure the code so a real tokenizer can be plugged in later.
+
+The heuristic can be:
+- Latin-script languages: roughly 1.2 tokens per word
+- Arabic script: roughly 1.5 tokens per word
+- Tifinagh, Cherokee, or less common scripts: roughly 2.0–3.0 tokens per word
+- Very fragmented/unknown scripts: higher token estimate
+
+Make the UI clear that this is an early diagnostic estimate unless a real tokenizer is integrated.
+
+Feature 2: Generate Language Inclusion Report
+
+Add a button called “Generate Report” or “Export Report.”
+
+When clicked, it should generate a clean text report based on the selected language’s diagnostic results. The report should include:
+
+- language name
+- overall Digital Inclusion Score
+- strongest support categories
+- weakest support categories
+- tokenizer efficiency summary
+- script / Unicode summary
+- key infrastructure gaps
+- prioritized roadmap:
+  1. immediate fixes
+  2. medium-term infrastructure
+  3. long-term AI readiness
+- short impact paragraph explaining why this matters
+
+The report should appear in a polished card/modal and include a “Copy Report” button.
+
+Optional but nice:
+- Add “Download as .txt” button.
+- Add a timestamp to the report.
+- Make the report sound like something a community, researcher, or digital inclusion organization could use for advocacy.
+
+Important UI/UX requirements:
+- Keep the app polished and demo-ready.
+- Use badges for evidence labels: “Live check,” “Estimated,” and “Mock database.”
+- Make the tokenizer section visually impressive with cards or a small chart.
+- Make the report useful and readable, not just raw data.
+- Do not require paid APIs.
+- Do not remove existing features.
+- Update the README to mention:
+  - tokenizer efficiency analysis
+  - generated inclusion reports
+  - what is estimated vs mocked
+  - future plan to integrate real tokenizer libraries / APIs
+
+Project framing:
+Langlytics is an AI-powered digital inclusion diagnostic tool for underserved languages. The goal is to make language infrastructure gaps visible across Unicode/script support, fonts, keyboards, web/corpus presence, translation, speech tools, and LLM/tokenizer compatibility.
