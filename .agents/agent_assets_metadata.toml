@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "j1BNJLo-5Iltp2isX_ppA"
+uri = "file://artifacts/langlytics-video/public/audio/bg_music.mp3"
+type = "audio"
+title = "langlytics video background music"
