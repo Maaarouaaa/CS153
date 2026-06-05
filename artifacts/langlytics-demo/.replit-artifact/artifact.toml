@@ -1,0 +1,31 @@
+kind = "video"
+previewPath = "/langlytics-demo/"
+title = "Langlytics Demo"
+version = "1.0.0"
+id = "artifacts/langlytics-demo"
+router = "path"
+
+[[integratedSkills]]
+name = "video-js"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/langlytics-demo/" ]
+localPort = 20671
+
+[services.development]
+run = "pnpm --filter @workspace/langlytics-demo run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/langlytics-demo", "run", "build" ]
+publicDir = "artifacts/langlytics-demo/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20671"
+BASE_PATH = "/langlytics-demo/"
